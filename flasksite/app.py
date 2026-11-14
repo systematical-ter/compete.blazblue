@@ -83,8 +83,6 @@ def strip_info_from_description(event_desc):
     #       as a bulleted list.
     #   Is what it is; this is fine for a first solution.
 
-    if "thun" in event_desc:
-        print(event_desc)
     twitch_link = r"(?P<url>twitch\.tv\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\")"
     discord_link = r"(?P<url>discord\.gg\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\")"
     twitter_link = r"(?P<url>x\.com\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\"|\?s=20)"
