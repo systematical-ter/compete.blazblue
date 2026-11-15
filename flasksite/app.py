@@ -137,7 +137,7 @@ def strip_info_from_description(event_desc):
 def home():
 
     thisweek_events = []
-    this_sunday = get_sunday(datetime.datetime.now(tz=datetime.UTC))
+    this_sunday = get_sunday(datetime.datetime.now(tz=datetime.UTC) + datetime.timedelta(days=-1))
     min_date = this_sunday + datetime.timedelta()
     max_date = this_sunday + datetime.timedelta(days=20)
 
