@@ -135,9 +135,10 @@ def strip_info_from_description(event_desc):
 def home():
 
     thisweek_events = []
-    this_sunday = get_sunday(datetime.datetime.now(tz=datetime.UTC))
+    # getting extra days now because we manually set maximum date range in the calendar itself
+    this_sunday = get_sunday(datetime.datetime.now(tz=datetime.UTC) + datetime.timedelta(days=-2))
     min_date = this_sunday + datetime.timedelta()
-    max_date = this_sunday + datetime.timedelta(days=20)
+    max_date = this_sunday + datetime.timedelta(days=22)
 
     print(list(colors.keys()))
     ev = {}
