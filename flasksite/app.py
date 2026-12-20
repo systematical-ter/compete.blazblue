@@ -85,7 +85,7 @@ def strip_info_from_description(event_desc):
 
     twitch_link = r"(?P<url>twitch\.tv\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\")"
     discord_link = r"(?P<url>discord\.gg\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\")"
-    twitter_link = r"(?P<url>x\.com\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\"|\?s=20)"
+    twitter_link = r"(?P<url>x\.com\/[a-zA-Z_0-9]+(\/status\/[0-9]+\?a=[a-zA-Z0-9]+&s=20)?)($|&amp;sa=.+|\"|\?s=20)"
     matcherino_link = r"(?P<url>matcherino\.com\/t\/[a-zA-Z_0-9]+)($|&amp;sa=.+|\")"
     bracket_link = r"(?P<url>start\.gg\/(tournament\/)?[a-zA-Z0-9_\-]+)(\/details|$|&amp;sa=.+|\")"
     challonge_link = r"(?P<url>challonge\.com\/(communities\/)?[a-zA-Z0-9]+)($|&amp;sa=.+|\")"
@@ -131,6 +131,11 @@ def strip_info_from_description(event_desc):
 
     return res
 
+def remove_series_text(event_title):
+    return event_title.replace("Series Event - ","") \
+        .replace("Event Series: ","") \
+        .replace("Series Event: ","")
+
 @app.route('/')
 def home():
 
@@ -161,7 +166,7 @@ def home():
             event['image'] = dat.get('image',url_for('static', filename='images/missing_image.png'))
             
             # remove some substrings.
-            event['summary'] = event['summary'].replace("Series Event - ","").replace("Event Series: ","")
+            event['summary'] = remove_series_text(event['summary'])
 
             # nuke all HTML symbols in the event name so if someone tries to do injection stuff it just word vomits
             event['summary'] = html.escape(event['summary'], quote=False)
